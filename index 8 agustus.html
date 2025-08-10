@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+     <meta charset ="UTF-8" />
+     <meta name="viewport" content="widht=device-widht, initial-scale=1.0" />
+     <title> login </title>
+     <style>
+         body {
+             font-family:'Comic Sans MS', 'poppins', cursive, sans-serif;
+             background:linear-gradient(to right,#ffc0b, #90EE90);
+             margin: 0;
+             padding: 0;
+             display: flex;
+             justify-content: center;
+             align-times: center;
+             height: 100vh;
+         }
+         .login-container {
+             background-color: #ffffffcc;
+             padding: 30px;
+             border-radius: 20px;
+             box-shadow: 0 8px 20px rgba(0,0, 0, 0.15);
+             widht: 320px;
+             text-align: center;
+             border: 2px dashed #ffaec0;
+             backdrop-filter: blur(8px);
+             animation: float 3s ease-in-out infinite;
+         }
+         
+         @keyframe float {
+             0%, 100% { transform: translateY(0);
+            }
+             50% {
+                 transform: translateY(-10px);
+            }
+         }
+         .hidden {
+             display: none;
+         }
+         
+         .emoji-top {
+             font-size: 40px;
+             margin-bottom: -10px animation: bounce 1.5s infinite;
+         }
+         
+         @keyframe bounce {
+             0%, 100% { transform: translateY(0); }
+             50% { transform: translateY(-5px); }
+         }
+         
+         h2 {
+             color: #ffc0b;
+             margin-bottom: 20px;
+             font-size: 28px;
+         }
+         
+         input {
+             widht: 100%;
+             padding: 12px;
+             margin: 10px 0;
+             border-radius: 12px;
+             border: 2px solid #ffc0cb;
+             box-sizing: border-box;
+             font-size: 14px;
+             transition: all 0.3s ease;
+         }
+         
+         input:focus {
+             outline: none;
+             border-color: #ff69b4;
+             background-color: #fff8fb;
+         }
+         
+         button {
+             widht: 100%;
+             padding: 12px;
+             background-color: #ffaec0;
+             color: white;
+             border: none;
+             border-radius: 25px;
+             font-size: 16px;
+             font-wieht: bold;
+             cursor: pointer;
+             transition: all 0.3s ease;
+         }
+         
+         button:hover {
+             background-color: #ff69b4;
+             transform: scale(1.05);
+         }
+         
+         p {
+             margin-top: 15px;
+             color: #444;
+         }
+         
+         .error {
+             color: pink;
+             font-size: 14px;
+             margin-top: 10px;
+         }
+    </style>
+</head>
+<body>
+     
+     <div class="login-container" id="loginbox">
+         <div class="emoji-top">🩷</div> <!--Tambahan emoji love-->
+         <h2>Login</h2>
+         <input type="text" id="username" placeholder"username" />
+         <input type="password" id="password" placeholder="password" />
+         <div id="errormsg" class="error hidden">
+</div>
+         <button onclick="login()">login</button>
+    </div>
+    
+    <div class="login-container hidden" id="welcomebox">
+         <h2>welcome</h2>
+         <p id="welcomeuser"></p>
+         <button onclick="logout() ">logout</button>
+    </div>
+    
+    <script>
+         const user= "firaarvianti";
+         const pass= "alfath";
+         
+         if (localstorage.getitem("loginuser")) {
+             
+    showwelcome(localstorage.getitem("loginuser"));
+         }
+         
+         function login() {
+             const uname=
+    document.getElementById("username").value.trim();
+             const pwd=
+    document.getElementById("password").value.trim();
+             const errormsg=
+    document.getElementById("errormsg");
+    
+         if (!uname ||!pwd) {
+             errorMsg.textcontent = "username dan password wajib di isi.";
+             errorMsg.classList.remove("hidden");
+             return;
+         }
+         
+         if (uname === user && pwd ===pass){
+             localstorage.setitem("loginuser", uname);
+             showwelcome(uname);
+         } else {
+             errormsg.textcontent = "username atau password salah.";
+             errormsg.classlist.remove("hidden");
+         }
+         
+    }
+    
+    function logout() {
+        localstorage.removeitem("loginuser");
+
+document.getElementById("loginbox").ClassList.remove("hidden");
+
+document.getElementById("welcomebox").ClassList.add("hidden");
+
+document.getElementById("errormsg").ClassList.add("hidden");
+
+document.getElementById("username").value="";
+
+document.getElementById("password").value="";
+    }
+    
+    function showwelcome(name) {
+document.getElementById("LoginBox").ClassList.add("hidden");
+
+document.getElementById("welcomebox").Classlist.remove("hidden");
+
+document.getelementById("welcomeuser").textContent = 'Halo, ${name}! Selamat datang';
+    }
+    </script>
+</body>
+</html>
